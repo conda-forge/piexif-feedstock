@@ -11,21 +11,27 @@ source:
 
 build:
   noarch: python
-  number: 3
-  script: "{{ PYTHON }} -m pip install . -vv"
+  number: 4
+  script: "{{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation"
 
 requirements:
   host:
-    - python
+    - python {{ python_min }}
     - pip
+    - setuptools
   run:
-    - python
+    - python >={{ python_min }}
 test:
+  requires:
+    - python {{ python_min }}
+    - pip
   imports:
     - piexif
     - piexif._common
     - piexif._webp
     - piexif.helper
+  commands:
+    - pip check
 
 about:
   home: https://github.com/hMatoba/Piexif
