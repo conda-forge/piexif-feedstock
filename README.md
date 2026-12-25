@@ -11,12 +11,11 @@ Summary: To simplify exif manipulations with Python. Writing, reading, and more
 
 Development: https://github.com/hMatoba/Piexif
 
-Documentation: https://piexif.readthedocs.io
+Documentation: https://piexif.readthedocs.io/
 
 Piexif simplifies interacting with EXIF data in Python.
 It includes the tools necessary for extracting, creating, manipulating,
 converting and writing EXIF data to JPEG, WebP and TIFF files.
-
 
 Current build status
 ====================
