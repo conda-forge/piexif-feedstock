@@ -8,6 +8,9 @@ package:
 source:
   url: https://github.com/hMatoba/Piexif/archive/{{ version }}.tar.gz
   sha256: abfd9a67795e23d7a76f9407d60841efa68c5d6e43376b295bb821a30602c569
+  patches:
+    # tests only: https://github.com/hMatoba/Piexif/pull/109
+    - fix-tests-pillow-7.2.patch
 
 build:
   noarch: python
@@ -22,9 +25,12 @@ requirements:
   run:
     - python >={{ python_min }}
 test:
+  source_files:
+    - tests
   requires:
     - python {{ python_min }}
     - pip
+    - pillow
   imports:
     - piexif
     - piexif._common
@@ -32,6 +38,7 @@ test:
     - piexif.helper
   commands:
     - pip check
+    - python -m unittest tests.s_test
 
 about:
   home: https://github.com/hMatoba/Piexif
